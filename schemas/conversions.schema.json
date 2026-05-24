@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Andrew10008/open-affiliate-export/schemas/conversions.schema.json",
+  "title": "Conversions (JSON variant)",
+  "description": "Historical sales attributed to affiliates. The export's largest file by row count for established programs.",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Conversion"
+  },
+  "$defs": {
+    "Conversion": {
+      "type": "object",
+      "required": [
+        "id",
+        "affiliate_email",
+        "order_id",
+        "created_at",
+        "sale_amount",
+        "currency",
+        "commission_amount",
+        "status",
+        "attribution_method",
+        "is_recurring",
+        "tier_depth",
+        "schema_version"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "affiliate_email": { "type": "string", "format": "email" },
+        "order_id": {
+          "type": "string",
+          "description": "Source-platform order ID."
+        },
+        "created_at": { "type": "string", "format": "date-time" },
+        "sale_amount": {
+          "type": "number",
+          "description": "Gross sale value."
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "ISO 4217 currency code."
+        },
+        "commission_amount": {
+          "type": "number",
+          "description": "What the affiliate earned."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "paid", "refunded", "void"]
+        },
+        "attribution_method": {
+          "type": "string",
+          "enum": ["cookie", "cart_attribute", "discount_code", "legacy_import", "recurring"]
+        },
+        "is_recurring": {
+          "type": "boolean",
+          "description": "True for renewal orders of subscription products. v1.0 sets false; v1.1 may set true."
+        },
+        "tier_depth": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "0 for direct commission; 1+ for override commission on a downline sale."
+        },
+        "source_conversion_id": {
+          "type": ["string", "null"],
+          "description": "When tier_depth > 0, the conversion that generated this override."
+        },
+        "refunded_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "paid_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "schema_version": { "type": "string", "const": "1.0" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

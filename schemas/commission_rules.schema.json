@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Andrew10008/open-affiliate-export/schemas/commission_rules.schema.json",
+  "title": "Commission rules",
+  "description": "Program-level commission configuration. The performance_tiers and recurring blocks are reserved space for the matching commission features — empty/disabled until the producing platform ships them.",
+  "type": "object",
+  "required": ["schema_version", "programs"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "programs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Program" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "Program": {
+      "type": "object",
+      "required": ["id", "name", "default_rate", "rate_type"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "default_rate": { "type": "number" },
+        "rate_type": {
+          "type": "string",
+          "enum": ["percentage", "flat"]
+        },
+        "tier_enabled": { "type": "boolean" },
+        "tier2_rate": { "type": ["number", "null"] },
+        "tier3_rate": { "type": ["number", "null"] },
+        "performance_tiers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/PerformanceTier" }
+        },
+        "recurring": {
+          "type": "object",
+          "required": ["enabled"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "rate": { "type": ["number", "null"] },
+            "duration_months": {
+              "type": ["integer", "null"],
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "PerformanceTier": {
+      "type": "object",
+      "required": ["threshold_amount", "period", "bumped_rate"],
+      "properties": {
+        "threshold_amount": { "type": "number", "minimum": 0 },
+        "period": {
+          "type": "string",
+          "enum": ["quarter", "year", "lifetime"]
+        },
+        "bumped_rate": { "type": "number" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

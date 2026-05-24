@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Andrew10008/open-affiliate-export/schemas/links.schema.json",
+  "title": "Links (JSON variant)",
+  "description": "Every tracking URL ever generated for any affiliate. Includes deprecated/disabled links so consumers can detect and honor legacy URLs.",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Link"
+  },
+  "$defs": {
+    "Link": {
+      "type": "object",
+      "required": [
+        "id",
+        "affiliate_email",
+        "url",
+        "slug",
+        "created_at",
+        "click_count",
+        "schema_version"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "affiliate_email": { "type": "string", "format": "email" },
+        "url": { "type": "string", "format": "uri" },
+        "slug": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "disabled_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "click_count": { "type": "integer", "minimum": 0 },
+        "last_click_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "schema_version": { "type": "string", "const": "1.0" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

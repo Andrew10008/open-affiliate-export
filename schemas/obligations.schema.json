@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Andrew10008/open-affiliate-export/schemas/obligations.schema.json",
+  "title": "Future obligations (STUB in v1.0)",
+  "description": "Future commission liabilities (recurring obligations that haven't yet fired). v1.0 emits an empty array; v1.1 will define the full shape once recurring commissions ship at the producing platforms. Consumers MUST treat an empty array as \"no recurring liabilities\" and re-check on schema version bump.",
+  "type": "object",
+  "required": ["schema_version", "obligations"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "_note": {
+      "type": "string",
+      "description": "Free-text producer note. Recommended in v1.0 to advertise the v1.1 expansion."
+    },
+    "obligations": {
+      "type": "array",
+      "maxItems": 0,
+      "description": "MUST be empty in v1.0. v1.1 will populate."
+    }
+  },
+  "additionalProperties": false
+}

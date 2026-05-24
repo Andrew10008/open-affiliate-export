@@ -13,7 +13,7 @@ Published openly because affiliate-app lock-in is structurally bad for merchants
 | [`SPEC.md`](./SPEC.md) | Canonical v1.0 schema. Every file, every field, every design decision. |
 | [`VERSIONING.md`](./VERSIONING.md) | Schema versioning rules — minor (append-only) vs major (breaking). |
 | [`examples/`](./examples/) | Example bundle for a tiny test program (Alice + Bob + Carol). |
-| [`schemas/`](./schemas/) | JSON Schema files for machine validation. (Coming — see `examples/` first.) |
+| [`schemas/`](./schemas/) | JSON Schema files (Draft 2020-12) for machine validation of every bundle file. |
 | [`importers/`](./importers/) | Reference importer scripts. Community contributions welcome. (Coming.) |
 | [`LICENSE`](./LICENSE) | CC0 — no rights reserved. Use, fork, propose changes, ship competing implementations. |
 
