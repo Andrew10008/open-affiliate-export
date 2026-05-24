@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Andrew10008/open-affiliate-export/schemas/affiliates.schema.json",
+  "title": "Affiliates (JSON variant)",
+  "description": "Array of affiliate records. Matches the JSON variant of affiliates.{csv,json}.",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Affiliate"
+  },
+  "$defs": {
+    "Affiliate": {
+      "type": "object",
+      "required": [
+        "id",
+        "email",
+        "status",
+        "referral_code",
+        "signup_date",
+        "tier_depth",
+        "payout_method",
+        "tax_form_status",
+        "schema_version"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "external_id": {
+          "type": ["string", "null"],
+          "description": "Stable cross-platform identifier. Default: sha256(email)."
+        },
+        "email": { "type": "string", "format": "email" },
+        "first_name": { "type": ["string", "null"] },
+        "last_name": { "type": ["string", "null"] },
+        "status": {
+          "type": "string",
+          "enum": ["active", "pending", "suspended", "rejected"]
+        },
+        "referral_code": { "type": "string" },
+        "discount_code": { "type": ["string", "null"] },
+        "signup_date": { "type": "string", "format": "date-time" },
+        "approved_date": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "tier_depth": { "type": "integer", "minimum": 0 },
+        "sponsor_email": {
+          "type": ["string", "null"],
+          "format": "email",
+          "description": "Email of the upline/sponsor. NEVER an ID — emails travel; IDs don't."
+        },
+        "payout_method": {
+          "type": "string",
+          "enum": ["paypal", "wise", "payoneer", "manual", "other"]
+        },
+        "payout_email": {
+          "type": ["string", "null"],
+          "description": "PayPal/Wise/Payoneer account email. Decrypted at export time; audit-logged."
+        },
+        "payout_instructions": {
+          "type": ["string", "null"],
+          "description": "Free-text instructions for manual method. Same decryption + audit treatment."
+        },
+        "tax_form_status": {
+          "type": "string",
+          "enum": ["not_collected", "submitted", "verified", "expired"]
+        },
+        "commission_override": {
+          "type": ["number", "null"],
+          "description": "Per-affiliate custom rate. Null = uses program default. Same units as program rate."
+        },
+        "notes": { "type": ["string", "null"] },
+        "schema_version": { "type": "string", "const": "1.0" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

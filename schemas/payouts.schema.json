@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Andrew10008/open-affiliate-export/schemas/payouts.schema.json",
+  "title": "Payouts (JSON variant)",
+  "description": "Commissions actually paid out.",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Payout"
+  },
+  "$defs": {
+    "Payout": {
+      "type": "object",
+      "required": [
+        "id",
+        "affiliate_email",
+        "paid_at",
+        "amount",
+        "currency",
+        "method",
+        "included_conversion_ids",
+        "schema_version"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "affiliate_email": { "type": "string", "format": "email" },
+        "paid_at": { "type": "string", "format": "date-time" },
+        "amount": { "type": "number" },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "ISO 4217 currency code."
+        },
+        "method": {
+          "type": "string",
+          "enum": ["paypal", "wise", "payoneer", "manual", "other"]
+        },
+        "transaction_id": {
+          "type": ["string", "null"],
+          "description": "Rail-side transaction reference (PayPal payout batch ID, Wise quote ID, etc.)."
+        },
+        "included_conversion_ids": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Conversion IDs aggregated into this payout."
+        },
+        "schema_version": { "type": "string", "const": "1.0" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

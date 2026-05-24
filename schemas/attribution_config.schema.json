@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Andrew10008/open-affiliate-export/schemas/attribution_config.schema.json",
+  "title": "Attribution config",
+  "description": "Shop-level attribution settings. cookie_domain is the load-bearing field — it tells the destination's bridge JS where the existing cookies live.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "cookie_window_days",
+    "hold_period_days",
+    "attribution_model",
+    "tracker_params",
+    "cookie_names",
+    "cookie_domain",
+    "cart_attribute_keys",
+    "consent_required"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "cookie_window_days": { "type": "integer", "minimum": 0 },
+    "hold_period_days": { "type": "integer", "minimum": 0 },
+    "attribution_model": {
+      "type": "string",
+      "enum": ["last_click", "first_click"]
+    },
+    "tracker_params": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "URL query parameters that signal an affiliate visit (e.g. [\"aff\"])."
+    },
+    "cookie_names": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Cookie names the source platform writes during attribution (e.g. [\"_aff\"])."
+    },
+    "cookie_domain": {
+      "type": "string",
+      "description": "The hostname on which the attribution cookies live. Used by the bridge installer."
+    },
+    "cart_attribute_keys": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Cart attribute keys the source platform uses for stored attribution (e.g. [\"aff_ref\"])."
+    },
+    "consent_required": {
+      "type": "boolean",
+      "description": "Whether cookie consent is required before attribution begins."
+    }
+  },
+  "additionalProperties": false
+}

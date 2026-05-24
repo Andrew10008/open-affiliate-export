@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Andrew10008/open-affiliate-export/schemas/coupons.schema.json",
+  "title": "Coupons (JSON variant)",
+  "description": "Coupon-code attribution. The most portable piece of the export — discount-code-based attribution survives almost any platform transition since it's just a name-to-name mapping.",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Coupon"
+  },
+  "$defs": {
+    "Coupon": {
+      "type": "object",
+      "required": [
+        "code",
+        "affiliate_email",
+        "created_at",
+        "total_uses",
+        "schema_version"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "The Shopify discount code name (e.g. \"ALICE10\")."
+        },
+        "affiliate_email": { "type": "string", "format": "email" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "disabled_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "total_uses": { "type": "integer", "minimum": 0 },
+        "shopify_discount_id": {
+          "type": ["string", "null"],
+          "description": "Reference to the Shopify-side discount record. Helpful for Shopify-to-Shopify migrations."
+        },
+        "schema_version": { "type": "string", "const": "1.0" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

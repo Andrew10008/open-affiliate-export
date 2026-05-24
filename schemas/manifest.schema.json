@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Andrew10008/open-affiliate-export/schemas/manifest.schema.json",
+  "title": "Affiliate Export Bundle Manifest",
+  "description": "Top-level manifest for a v1.0 affiliate-export bundle. Consumers MUST read this before opening any other file in the bundle.",
+  "type": "object",
+  "required": ["schema", "version", "generatedAt", "generatedBy", "shop", "counts", "files"],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "https://github.com/Andrew10008/open-affiliate-export"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$",
+      "description": "Schema version — e.g. \"1.0\"."
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "generatedBy": {
+      "type": "string",
+      "pattern": "^[^@]+@[^@]+$",
+      "description": "platform@version — e.g. \"udeely@1.4.2\"."
+    },
+    "shop": {
+      "type": "object",
+      "required": ["domain", "platform"],
+      "properties": {
+        "domain": { "type": "string" },
+        "platform": {
+          "type": "string",
+          "description": "The originating commerce platform — e.g. \"shopify\", \"woocommerce\", \"custom\"."
+        }
+      },
+      "additionalProperties": true
+    },
+    "counts": {
+      "type": "object",
+      "required": ["affiliates", "links", "coupons", "conversions", "payouts", "pending", "obligations"],
+      "properties": {
+        "affiliates": { "type": "integer", "minimum": 0 },
+        "links": { "type": "integer", "minimum": 0 },
+        "coupons": { "type": "integer", "minimum": 0 },
+        "conversions": { "type": "integer", "minimum": 0 },
+        "payouts": { "type": "integer", "minimum": 0 },
+        "pending": { "type": "integer", "minimum": 0 },
+        "obligations": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": { "type": "string" },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "Lowercase-hex SHA-256 of the file's bytes."
+          },
+          "rowCount": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Present on CSV files."
+          },
+          "recordCount": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Present on JSON files containing arrays."
+          },
+          "encoding": {
+            "type": "string",
+            "enum": ["utf-8", "utf-8-bom"],
+            "description": "Present on text files; CSV variants use utf-8-bom."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "signature": {
+      "type": ["string", "null"],
+      "description": "Reserved for v1.1 signed-provenance. v1.0 consumers MUST gracefully handle empty/missing."
+    }
+  },
+  "additionalProperties": false
+}

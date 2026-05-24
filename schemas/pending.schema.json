@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Andrew10008/open-affiliate-export/schemas/pending.schema.json",
+  "title": "Pending commissions (JSON variant)",
+  "description": "Unpaid commissions + in-flight conversions still in the refund clawback window. Critical for migration — the destination platform needs these to avoid double-paying or missing payouts.",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Pending"
+  },
+  "$defs": {
+    "Pending": {
+      "type": "object",
+      "required": [
+        "id",
+        "affiliate_email",
+        "conversion_id",
+        "amount",
+        "currency",
+        "becomes_payable_at",
+        "schema_version"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "affiliate_email": { "type": "string", "format": "email" },
+        "conversion_id": {
+          "type": "string",
+          "description": "Reference into conversions.{csv,json}."
+        },
+        "amount": { "type": "number" },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "becomes_payable_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the refund clawback window expires."
+        },
+        "schema_version": { "type": "string", "const": "1.0" }
+      },
+      "additionalProperties": false
+    }
+  }
+}
